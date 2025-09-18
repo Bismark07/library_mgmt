@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ book.title }}</title>
+</head>
+<body>
+    <h1>{{ book.title }}</h1>
+    <p><strong>Author:</strong> {{book.author}}</p>
+    <p><strong>ISBN:</strong> {{book.isbn}}</p>
+    <p><strong>Copies Available:</strong> {{book.copies_available}}</p>
+    <a href="{% url 'borrow_book' book.id%}">Borrow</a>
+    <a href="{% url 'book_list' %}">Back to Books</a>
+</body>
+</html>

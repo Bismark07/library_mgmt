@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Books</title>
+</head>
+<body>
+    <h1>Available Books</h1>
+    <ul>
+        {% for books in books %}
+            <li>
+                <a href="{% url 'book_detail' book.id%}">{{ book.title }}</a> 
+                by {{ book.author }} (Copies: {{book.copies_available}})
+                <a href="% url 'borrow_book' book.id%">Borrow</a>
+            </li>
+        {% empty %}
+            <li>No books available</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'index' %}">Back to Home</a>
+</body>
+</html>

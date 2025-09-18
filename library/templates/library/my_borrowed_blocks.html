@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Borrowed Books</h2>
+<ul>
+    {% for record in records %}
+        <li>
+            <strong> {{ record.book.title }} </strong>  - {{ record.status }}
+            <br>Borrowed: {{ record.borrow_date|date: "Y-m-d H:i" }}
+            <br>Due: {{ record.due_date|date: "Y-m-d H:i" }}
+            { % if record.return_date %}
+                <br>Returned: {{ record.return_date|date:"Y-m-d H:i" }}
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No borrowed books.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
